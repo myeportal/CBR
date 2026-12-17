@@ -44,12 +44,19 @@ export interface RunSnapshot {
   activeStageId: string
   overallTimeRemaining: number
   stageTimeRemaining: number
+  totalDistanceTarget: number
   heat: number
   damage: number
   boost: number
   speed: number
+  boostActive: boolean
   distance: number
+  lateralOffset: number
+  steering: number
   checkpointIndex: number
+  cleanPasses: number
+  nearMisses: number
+  collisions: number
   status: 'idle' | 'ready' | 'racing' | 'paused' | 'finished' | 'failed'
 }
 

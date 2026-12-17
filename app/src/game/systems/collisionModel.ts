@@ -1,4 +1,4 @@
-export function estimateCollisionPenalty(speed: number, durability: number) {
-  const severity = Math.max(8, speed / 18)
-  return Math.max(4, Math.round(severity - durability / 20))
+export function estimateCollisionPenalty(speed: number, durability: number, severityScale = 1) {
+  const severity = Math.max(10, speed / 10) * severityScale
+  return Math.max(5, Math.round(severity - durability / 18))
 }

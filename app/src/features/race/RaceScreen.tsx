@@ -1,44 +1,47 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Panel } from '@/components/Panel'
+import { selectVehicleStats } from '@/state/garageStore'
+import { useRunStore } from '@/state/runStore'
 import { RaceScene } from '@/game/RaceScene'
 import { RaceHud } from '@/game/hud/RaceHud'
-import { stageData } from '@/game/stages/stageData'
-import { deriveCheckpointDistance } from '@/game/systems/runSimulation'
-import { useRunStore } from '@/state/runStore'
-
-const fallbackStage = stageData[0]!
-
-if (!fallbackStage) {
-  throw new Error('stageData must include at least one stage.')
-}
 
 export function RaceScreen() {
-  const snapshot = useRunStore((state) => state.snapshot)
   const selectedStageId = useRunStore((state) => state.selectedStageId)
-  const stage = stageData.find((entry) => entry.id === selectedStageId) ?? fallbackStage
-  const checkpointDistance = deriveCheckpointDistance(stage.checkpointCount, stage.lengthSecondsTarget)
+  const snapshot = useRunStore((state) => state.snapshot)
+  const startRun = useRunStore((state) => state.startRun)
+  const vehicleStats = selectVehicleStats()
+
+  useEffect(() => {
+    startRun(selectedStageId)
+  }, [selectedStageId, startRun])
 
   return (
     <div className="space-y-6">
       <div className="relative">
-        <RaceScene />
+        <RaceScene vehicleStats={vehicleStats} />
         <RaceHud />
       </div>
       <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-        <Panel title="Race foundation" eyebrow="Milestone 1 → 2 handoff">
+        <Panel title="Live gameplay loop" eyebrow="Milestone 2 playable slice">
           <p className="text-sm leading-7 text-zinc-300">
-            The R3F race viewport is live with a placeholder car, traffic blocks, horizon treatment,
-            and HUD framing. The next milestone can plug real input, camera sway, collisions, and
-            checkpoint simulation into this shell without reworking navigation.
+            Keyboard driving is now wired into the race scene with timer pressure, checkpoint bonuses,
+            heat/boost management, and collision punishment from live traffic and barriers.
           </p>
           <div className="mt-4 flex flex-wrap gap-3 text-sm text-zinc-400">
-            <span>Target checkpoint spacing: {checkpointDistance}m</span>
+            <span>W / ↑ accelerate</span>
             <span>•</span>
-            <span>Status: {snapshot.status}</span>
+            <span>S / ↓ brake</span>
+            <span>•</span>
+            <span>A/D steer</span>
+            <span>•</span>
+            <span>Shift boost</span>
+            <span>•</span>
+            <span>R restart</span>
           </div>
         </Panel>
         <Panel
-          title="Next routes"
+          title="Run state"
           eyebrow="Prototype flow"
           actions={
             <Link className="rounded-full bg-orange-400 px-4 py-2 text-sm font-medium text-black hover:bg-orange-300" to="/results">
@@ -47,9 +50,10 @@ export function RaceScreen() {
           }
         >
           <ul className="space-y-3 text-sm leading-6 text-zinc-300">
-            <li>• Hook keyboard inputs to runStore snapshot updates.</li>
-            <li>• Advance checkpoint counts using stage config.</li>
-            <li>• Use lastSummary for actual run-end reporting and garage credit grants.</li>
+            <li>• Status: {snapshot.status}</li>
+            <li>• Progress: {Math.round((snapshot.distance / snapshot.totalDistanceTarget) * 100)}%</li>
+            <li>• Clean passes: {snapshot.cleanPasses}</li>
+            <li>• Collisions: {snapshot.collisions}</li>
           </ul>
         </Panel>
       </div>
