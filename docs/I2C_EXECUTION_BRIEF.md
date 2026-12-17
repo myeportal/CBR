@@ -5,8 +5,8 @@
 - Linked intake ID: `i2c-cbr-2026-12-17-01`
 - Date: `2026-12-17`
 - Owner: `Founding Father / OC MVP`
-- Current phase: `Design -> Phase 1 planning`
-- Current status: `Telegram zip recovered; one-page business-plan PDF imported; practical Phase 1 brief drafted`
+- Current phase: `Design -> MVP scaffold planning`
+- Current status: `Telegram zip recovered; business-plan PDF extracted; final MVP spec and scaffold package drafted`
 
 ## Project Snapshot
 - Project name: `Cannon Ball Run`
@@ -17,7 +17,7 @@
 
 ## What is being executed now
 - Current workstream: `Phase 1 game brief and prototype planning`
-- First deliverable: `I2C project artifacts + clarified MVP brief`
+- First deliverable: `I2C project artifacts + clarified MVP brief + finalized scaffold package`
 - Why this stage matters: `Without a locked concept and platform target, build work would be guess-heavy.`
 
 ## Scope
@@ -28,6 +28,7 @@
 - define unknowns and first-pass assumptions
 - prepare for concept-to-MVP scoping
 - draft a practical Phase 1 game brief/build plan
+- finalize MVP spec, scaffold plan, and milestone breakdown
 
 ### Out of scope
 - full game implementation
@@ -42,6 +43,9 @@
 - next-step scoping agenda
 - imported source reference folder
 - Phase 1 game brief/build plan
+- final MVP spec
+- prototype scaffold plan
+- milestone/task breakdown
 
 ## Success Criteria
 - project exists in I2C workspace
@@ -106,9 +110,9 @@
 - imported PDF is high-level and does not define exact mechanics or art direction
 
 ## Next Actions
-1. Lock the game type/camera format and MVP loop.
-2. Decide whether blockchain is deferred or in-scope for MVP.
-3. Scaffold the prototype app and convert the brief into engineering tickets.
+1. Founder approve the locked 2.5D chase-camera MVP format.
+2. Founder approve Web2-first scope with Web3 deferred past MVP.
+3. Begin Milestone 1 implementation in `app/` using the scaffold package.
 
 ## Handoff Rule
 This brief is complete only when:

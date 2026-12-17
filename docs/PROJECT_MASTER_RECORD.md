@@ -8,8 +8,8 @@
 - Founder / owner: `Founding Father`
 - Command source: `Telegram direct message`
 - Command family: `BUILD`
-- Current lifecycle phase: `Design / Phase 1 planning`
-- Current status: `Telegram zip recovered; source PDF imported; Phase 1 brief drafted`
+- Current lifecycle phase: `Design / MVP scaffold planning`
+- Current status: `Finalized MVP spec, scaffold plan, and milestone breakdown prepared`
 
 ## Founder objective
 - Founder brief: `Create the Cannon Ball Run game as an Idea2Creation project, using the referenced shared chat as input.`
@@ -29,7 +29,7 @@
 
 ## Product / build layer
 - Project type: `Game project`
-- Core deliverable: `Project brief + MVP definition + architecture direction`
+- Core deliverable: `Project brief + locked MVP definition + prototype scaffold direction`
 - Phase 1 / MVP: `Build a web-playable single-player vertical slice proving the core cross-country racing loop`
 - Phase 2 direction: `Prototype + playable vertical slice`
 - Phase 3 direction: `Launch-ready build + marketing/revenue surfaces`
@@ -62,22 +62,26 @@
 - Exit / long-term destination options: `Prototype, branded indie release, lead-gen game, or larger franchise concept`
 
 ## Operating state
-- Active workstream: `Phase 1 game brief and prototype planning`
+- Active workstream: `Final MVP scoping and prototype scaffold planning`
 - Active owner: `OC MVP`
 - Activated roles: `Idea2Creation intake/orchestration`
-- Current blockers: `No detailed mechanic spec yet; PDF is directionally useful but shallow`
+- Current blockers: `Founder approvals still needed on Web3 timing and public naming/IP posture`
 - Current assumptions: `Cannon Ball Run is the intended active project formerly referenced as CBR`
-- Current unknowns: `Camera/gameplay format, exact mechanics, visual target fidelity, solo-vs-multiplayer priority, Web3 timing`
-- Dependencies: `Founder approval on MVP direction and blockchain scope`
+- Current unknowns: `Only approval-level unknowns remain: public naming posture, future multiplayer timing, and future Web3 timing`
+- Dependencies: `Founder approval on MVP direction, blockchain deferral, and naming/IP posture`
 - Evidence links / file paths:
   - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/README.md`
   - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/intake/INTAKE_OBJECT.md`
   - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/docs/I2C_EXECUTION_BRIEF.md`
   - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/docs/PHASE_1_GAME_BRIEF_AND_BUILD_PLAN.md`
+  - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/docs/MVP_FINAL_SPEC.md`
+  - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/docs/PROTOTYPE_SCAFFOLD_PLAN.md`
+  - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/docs/MILESTONE_TASK_BREAKDOWN.md`
+  - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/app/README.md`
   - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/reference/imports/2026-12-17-telegram-cbr-zip/IMPORT_NOTES.md`
   - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/reference/imports/2026-12-17-telegram-cbr-zip/CannonBall_Run_Business_Plan.pdf`
   - `https://chatgpt.com/share/6b241d35-a1d8-83e8-8f57-17d142424116`
-- Next-best action: `Approve the Phase 1 direction, then scaffold the prototype app and mechanic specs.`
+- Next-best action: `Approve the finalized MVP package, then begin Milestone 1 implementation in app/.`
 
 ## Required artifact stack
 - Intake object: `created`

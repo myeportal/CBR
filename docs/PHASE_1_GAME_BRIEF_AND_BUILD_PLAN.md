@@ -184,5 +184,19 @@ When implementation starts, add:
 - Is the product supposed to be a premium indie game, F2P live game, or Web3 collector ecosystem?
 - Is the project name temporary pending IP review?
 
+## Decision lock applied
+The recommended Phase 1 lock is now:
+- **2.5D behind-the-car arcade chase camera**
+- **single-player desktop-web MVP**
+- **6 authored route stages instead of open-world simulation**
+- **timer + heat + damage as the primary run pressures**
+- **garage upgrades and local persistence only**
+- **Web3 deferred until after fun-first validation**
+
+See also:
+- `docs/MVP_FINAL_SPEC.md`
+- `docs/PROTOTYPE_SCAFFOLD_PLAN.md`
+- `docs/MILESTONE_TASK_BREAKDOWN.md`
+
 ## Recommendation
 Proceed with a **fun-first browser vertical slice** and explicitly postpone token/NFT implementation until after the single-player loop is validated.
