@@ -8,8 +8,8 @@
 - Founder / owner: `Founding Father`
 - Command source: `Telegram direct message`
 - Command family: `BUILD`
-- Current lifecycle phase: `Opportunity`
-- Current status: `Opened from founder request; awaiting source brief extraction or pasted requirements`
+- Current lifecycle phase: `Design / Phase 1 planning`
+- Current status: `Telegram zip recovered; source PDF imported; Phase 1 brief drafted`
 
 ## Founder objective
 - Founder brief: `Create the Cannon Ball Run game as an Idea2Creation project, using the referenced shared chat as input.`
@@ -17,27 +17,27 @@
 - Why this matters now: `Founder explicitly requested project activation now.`
 
 ## Business layer
-- Problem being solved: `TBD until concept/source brief is visible`
-- Target customer / audience: `TBD`
-- Market / niche: `Game / interactive entertainment`
-- Competitors / current alternatives: `TBD`
-- Offer / product thesis: `A racing/adventure-inspired game product, exact thesis pending brief extraction`
-- Business-model alternatives considered: `Premium game, free-to-play, ad-supported, demo-to-paid, community-driven`
-- Revenue model: `TBD`
+- Problem being solved: `Create a fun, replayable cross-country racing game concept with room for later multiplayer and Web3 expansion`
+- Target customer / audience: `Arcade racing players, web-game early adopters, and potentially Web3-native collectors later`
+- Market / niche: `Game / interactive entertainment / arcade racing`
+- Competitors / current alternatives: `Arcade racers, route racers, leaderboard time-trial games, Web3 vehicle-ownership concepts`
+- Offer / product thesis: `A U.S. cross-country racing game that works as a fun browser vertical slice first and can later expand into multiplayer and digital ownership layers`
+- Business-model alternatives considered: `Premium game, free-to-play, ad-supported, demo-to-paid, community-driven, Web3 cosmetics/marketplace`
+- Revenue model: `Imported plan suggests NFT sales, token economy, premium features, upgrades, and marketplace fees; not yet approved for MVP`
 - Pricing direction: `TBD`
-- Conversion goal: `TBD`
+- Conversion goal: `Prototype completion, internal validation, then possible playtest/waitlist acquisition`
 
 ## Product / build layer
 - Project type: `Game project`
 - Core deliverable: `Project brief + MVP definition + architecture direction`
-- Phase 1 / MVP: `Define game loop, target platform, art direction, feature scope, and prototype plan`
+- Phase 1 / MVP: `Build a web-playable single-player vertical slice proving the core cross-country racing loop`
 - Phase 2 direction: `Prototype + playable vertical slice`
 - Phase 3 direction: `Launch-ready build + marketing/revenue surfaces`
 - Required channels / surfaces: `Likely landing page, gameplay build surface, possible download/demo flow`
 
 ## Technical layer
-- Build type: `TBD; likely web-first unless founder specifies otherwise`
-- Stack direction: `TBD`
+- Build type: `Web-first playable prototype`
+- Stack direction: `Vite + React + TypeScript + Three.js (recommended from imported source and current plan)`
 - Repo path / repo plan: `/data/.openclaw/workspace/idea2creation/cannon-ball-run`
 - Integrations: `TBD`
 - Deployment target: `TBD`
@@ -56,25 +56,28 @@
 ## Economics / planning
 - KPI targets: `TBD`
 - Budget posture: `TBD`
-- Timeline / urgency: `Active founder request; planning should begin now`
-- Base-case assumptions: `Browser-playable concept may be the fastest MVP path`
-- Bear-case risks: `Unclear scope, unclear platform, IP naming confusion, weak source extraction from shared chat`
+- Timeline / urgency: `Active founder request; Phase 1 planning has started`
+- Base-case assumptions: `Browser-playable concept is still the fastest MVP path`
+- Bear-case risks: `Gameplay could be underdefined, Web3 scope could distort MVP, IP naming confusion remains, source PDF is only one page`
 - Exit / long-term destination options: `Prototype, branded indie release, lead-gen game, or larger franchise concept`
 
 ## Operating state
-- Active workstream: `Project intake and source-brief recovery`
+- Active workstream: `Phase 1 game brief and prototype planning`
 - Active owner: `OC MVP`
 - Activated roles: `Idea2Creation intake/orchestration`
-- Current blockers: `Shared chat content not extractable beyond page title`
+- Current blockers: `No detailed mechanic spec yet; PDF is directionally useful but shallow`
 - Current assumptions: `Cannon Ball Run is the intended active project formerly referenced as CBR`
-- Current unknowns: `Genre, platform, mechanics, monetization, visual direction, must-have features`
-- Dependencies: `Founder brief or pasted source content`
+- Current unknowns: `Camera/gameplay format, exact mechanics, visual target fidelity, solo-vs-multiplayer priority, Web3 timing`
+- Dependencies: `Founder approval on MVP direction and blockchain scope`
 - Evidence links / file paths:
   - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/README.md`
   - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/intake/INTAKE_OBJECT.md`
   - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/docs/I2C_EXECUTION_BRIEF.md`
+  - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/docs/PHASE_1_GAME_BRIEF_AND_BUILD_PLAN.md`
+  - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/reference/imports/2026-12-17-telegram-cbr-zip/IMPORT_NOTES.md`
+  - `/data/.openclaw/workspace/idea2creation/cannon-ball-run/reference/imports/2026-12-17-telegram-cbr-zip/CannonBall_Run_Business_Plan.pdf`
   - `https://chatgpt.com/share/6b241d35-a1d8-83e8-8f57-17d142424116`
-- Next-best action: `Get the substantive contents of the shared chat and lock the Phase 1 game brief.`
+- Next-best action: `Approve the Phase 1 direction, then scaffold the prototype app and mechanic specs.`
 
 ## Required artifact stack
 - Intake object: `created`

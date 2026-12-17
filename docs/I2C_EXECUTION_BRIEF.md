@@ -5,18 +5,18 @@
 - Linked intake ID: `i2c-cbr-2026-12-17-01`
 - Date: `2026-12-17`
 - Owner: `Founding Father / OC MVP`
-- Current phase: `Opportunity -> Design`
-- Current status: `Project opened; early scope pass created`
+- Current phase: `Design -> Phase 1 planning`
+- Current status: `Telegram zip recovered; one-page business-plan PDF imported; practical Phase 1 brief drafted`
 
 ## Project Snapshot
 - Project name: `Cannon Ball Run`
-- One-line concept: `Build a Cannon Ball Run-inspired game project using the Idea2Creation model.`
-- Audience: `TBD`
+- One-line concept: `Build a Cannon Ball Run-inspired cross-country racing game with a browser-playable MVP first.`
+- Audience: `Arcade racing players first; possible Web3 audience later`
 - Desired outcome: `A clear MVP game brief and build path leading to a playable prototype.`
-- Business goal: `TBD pending product strategy`
+- Business goal: `Validate a fun racing loop before deciding how much multiplayer/Web3 scope belongs in the product`
 
 ## What is being executed now
-- Current workstream: `Project setup and scoping`
+- Current workstream: `Phase 1 game brief and prototype planning`
 - First deliverable: `I2C project artifacts + clarified MVP brief`
 - Why this stage matters: `Without a locked concept and platform target, build work would be guess-heavy.`
 
@@ -24,8 +24,10 @@
 ### In scope
 - create the project workspace
 - establish intake and project records
+- import newly recovered source material
 - define unknowns and first-pass assumptions
 - prepare for concept-to-MVP scoping
+- draft a practical Phase 1 game brief/build plan
 
 ### Out of scope
 - full game implementation
@@ -38,6 +40,8 @@
 - project master record
 - execution brief
 - next-step scoping agenda
+- imported source reference folder
+- Phase 1 game brief/build plan
 
 ## Success Criteria
 - project exists in I2C workspace
@@ -51,33 +55,33 @@
 - required QA/test/screenshot/demo if relevant: `N/A for this setup phase`
 
 ## Revenue / Conversion Layer
-- conversion goal: `TBD`
-- offer/monetization direction: `TBD`
-- funnel path: `Likely concept page -> play/demo/waitlist depending on product direction`
-- follow-up expectation: `Need founder decision after concept extraction`
+- conversion goal: `Internal prototype validation first, then likely playtest or waitlist capture`
+- offer/monetization direction: `Imported plan suggests NFT/token/premium features, but MVP recommendation is fun-first before monetization lock`
+- funnel path: `Concept page -> playable demo -> playtest/waitlist depending on product direction`
+- follow-up expectation: `Need founder decision on gameplay format and blockchain timing`
 - payment implication if any: `None yet`
 
 ## Technical / Build Layer
-- build type: `Likely browser-playable game or interactive prototype, pending confirmation`
+- build type: `Browser-playable game prototype`
 - repo path or repo to create: `/data/.openclaw/workspace/idea2creation/cannon-ball-run`
-- stack assumptions: `Possible web stack: React/Next/Vite + canvas/game framework if web-based`
+- stack assumptions: `Recommended web stack: Vite + React + TypeScript + Three.js / React Three Fiber`
 - integrations: `None yet`
 - deployment target: `TBD`
 
 ## Research / Strategy Layer
 - unknowns to resolve:
-  - exact game genre
-  - core loop
-  - platform target
-  - visual style
-  - monetization model
+  - final camera/gameplay format
+  - exact core loop balance
+  - visual style fidelity target
+  - monetization timing
   - legal naming posture
 - assumptions being made:
   - `CBR` means `Cannon Ball Run`
-  - the shared chat contains material product requirements
+  - the recovered PDF is valid source input for Phase 1 direction
+  - browser-first is the fastest MVP path
 - validation needed:
-  - obtain actual source brief from shared chat
   - confirm whether the game is homage/inspired-by or direct branded concept
+  - confirm whether Web3 is required in MVP or deferred
 
 ## Risk / Approval Layer
 - legal/compliance sensitivity: `Moderate because of naming/IP risk`
@@ -95,16 +99,16 @@
 - why these roles: `This needs intake discipline first, then product framing, then build execution.`
 
 ## Dependencies
-- actual content from shared chat
-- founder confirmation on platform and genre
+- founder confirmation on gameplay format and Web3 timing
+- later prototype scaffold/build execution
 
 ## Blockers
-- shared link content is not extractable from page fetch
+- imported PDF is high-level and does not define exact mechanics or art direction
 
 ## Next Actions
-1. Paste or summarize the source content from the shared chat.
-2. Lock the game type, platform target, and MVP loop.
-3. Convert this into a Phase 1 architecture + build plan.
+1. Lock the game type/camera format and MVP loop.
+2. Decide whether blockchain is deferred or in-scope for MVP.
+3. Scaffold the prototype app and convert the brief into engineering tickets.
 
 ## Handoff Rule
 This brief is complete only when:
