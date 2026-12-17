@@ -1,6 +1,6 @@
 # Cannon Ball Run App
 
-Milestone 2 playable prototype for the Cannon Ball Run browser vertical slice.
+Milestone 3 playable prototype for the Cannon Ball Run browser vertical slice.
 
 ## Stack
 - Vite
@@ -20,15 +20,17 @@ Milestone 2 playable prototype for the Cannon Ball Run browser vertical slice.
 
 ## Routes
 - `/` title screen
-- `/run-setup` route overview and launch flow
-- `/garage` upgrades placeholder
-- `/race` live playable race scene with HUD, timer, checkpoints, and hazards
-- `/results` run recap from the last attempt
+- `/run-setup` route overview, unlocked stages, and route launch flow
+- `/garage` persistent upgrades and saved progression
+- `/race` multi-stage playable run with HUD, checkpoints, and hazards
+- `/results` run recap plus saved best times/history
 - `/settings` controls and preferences
 
 ## Current playable loop
+- Pick any unlocked starting stage and run from there through the East Coast finish
 - W / Arrow Up accelerate
 - S / Arrow Down brake
 - A / D or Arrow keys steer
 - Hold Shift to boost
-- Press `R` to restart the active stage
+- Press `R` to restart the active route
+- Earn credits on every result, buy upgrades, and keep local progression between sessions

@@ -23,10 +23,10 @@ export function RaceScreen() {
         <RaceHud />
       </div>
       <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-        <Panel title="Live gameplay loop" eyebrow="Milestone 2 playable slice">
+        <Panel title="Structured route loop" eyebrow="Milestone 3 playable slice">
           <p className="text-sm leading-7 text-zinc-300">
-            Keyboard driving is now wired into the race scene with timer pressure, checkpoint bonuses,
-            heat/boost management, and collision punishment from live traffic and barriers.
+            The live run now chains route stages together with auto stage transitions, checkpoint time extensions,
+            hazard pressure, and garage stat carryover across the full sprint.
           </p>
           <div className="mt-4 flex flex-wrap gap-3 text-sm text-zinc-400">
             <span>W / ↑ accelerate</span>
@@ -37,7 +37,7 @@ export function RaceScreen() {
             <span>•</span>
             <span>Shift boost</span>
             <span>•</span>
-            <span>R restart</span>
+            <span>R restart route</span>
           </div>
         </Panel>
         <Panel
@@ -51,7 +51,8 @@ export function RaceScreen() {
         >
           <ul className="space-y-3 text-sm leading-6 text-zinc-300">
             <li>• Status: {snapshot.status}</li>
-            <li>• Progress: {Math.round((snapshot.distance / snapshot.totalDistanceTarget) * 100)}%</li>
+            <li>• Stage: {snapshot.stageIndex + 1}/{snapshot.routeStageIds.length}</li>
+            <li>• Route progress: {Math.round(((snapshot.totalDistanceCovered + snapshot.distance) / snapshot.totalRunDistanceTarget) * 100)}%</li>
             <li>• Clean passes: {snapshot.cleanPasses}</li>
             <li>• Collisions: {snapshot.collisions}</li>
           </ul>

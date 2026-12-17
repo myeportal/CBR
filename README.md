@@ -4,23 +4,22 @@ Idea2Creation project workspace for a Cannon Ball Run-inspired game concept.
 
 ## Status
 - Created: 2026-12-17
-- Phase: Design locked -> MVP scaffold planning
+- Phase: Browser MVP now playable through Milestone 3
 - Owner: Founding Father
 - Source input: Telegram request + external shared chat link
 
 ## Current intent
-Create a new Idea2Creation project for a `Cannon Ball Run` game.
+Create a browser-first vertical slice for a `Cannon Ball Run` game with a six-stage structured run, garage upgrades, and persistent progression.
 
-## Current limitation
-The shared ChatGPT link was reachable, but its useful content was not extractable from the page fetch. Only the page title was visible: `CannonBall Run Game Dev`.
-
-## New imported source
-A Telegram zip attachment was recovered and imported under:
-- `reference/imports/2026-12-17-telegram-cbr-zip/`
-
-It contains a one-page business-plan PDF that adds a practical direction: cross-country racing, multiplayer/Web3 ambitions, suggested stack, and a rough roadmap.
+## Current implementation
+The `app/` prototype now includes:
+- routed shell screens for title, run setup, garage, race, results, and settings
+- a playable 3D chase-camera race scene
+- six linked route stages with checkpoints and transition flow
+- persistent credits, upgrades, stage unlocks, best times, and recent runs in local storage
 
 ## Start here
+- `app/README.md`
 - `intake/INTAKE_OBJECT.md`
 - `docs/PROJECT_MASTER_RECORD.md`
 - `docs/I2C_EXECUTION_BRIEF.md`
@@ -29,6 +28,3 @@ It contains a one-page business-plan PDF that adds a practical direction: cross-
 - `docs/PROTOTYPE_SCAFFOLD_PLAN.md`
 - `docs/MILESTONE_TASK_BREAKDOWN.md`
 - `reference/imports/2026-12-17-telegram-cbr-zip/IMPORT_NOTES.md`
-
-## Recommended next move
-Approve the finalized MVP plan, then start Milestone 1 inside `app/`: browser-first playable racing prototype now, multiplayer/Web3 later unless the founder explicitly re-expands scope.

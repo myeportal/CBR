@@ -1,17 +1,18 @@
 import { Environment } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { createRunSummary, buildEncounterLayout, clamp, getCheckpointDistance, getLaneX, stepRunSnapshot, type DriverInput } from '@/game/systems/runSimulation'
+import { buildEncounterLayout, clamp, createStageRecord, getCheckpointDistance, getLaneX, stepRunSnapshot, type DriverInput } from '@/game/systems/runSimulation'
 import { estimateCollisionPenalty } from '@/game/systems/collisionModel'
 import { ChaseCameraRig } from '@/game/camera/ChaseCameraRig'
 import { PlayerCar } from '@/game/entities/PlayerCar'
 import { stageData } from '@/game/stages/stageData'
 import { useRunStore } from '@/state/runStore'
-import type { RunSnapshot, RunSummary, StageDefinition, VehicleStats } from '@/types/game'
+import type { RunSnapshot, StageDefinition, StageTransitionPayload, VehicleStats } from '@/types/game'
 
 const fallbackStage = stageData[0]!
 const MAX_VIEW_DEPTH = 38
 const PLAYER_Z = 3.4
+const TRANSITION_MS = 2200
 
 if (!fallbackStage) {
   throw new Error('stageData must include at least one stage.')
@@ -23,11 +24,26 @@ interface RaceSceneProps {
 
 export function RaceScene({ vehicleStats }: RaceSceneProps) {
   const snapshot = useRunStore((state) => state.snapshot)
+  const transition = useRunStore((state) => state.transition)
   const setSnapshot = useRunStore((state) => state.setSnapshot)
   const finishRun = useRunStore((state) => state.finishRun)
   const failRun = useRunStore((state) => state.failRun)
   const startRun = useRunStore((state) => state.startRun)
+  const completeCurrentStage = useRunStore((state) => state.completeCurrentStage)
+  const advanceToNextStage = useRunStore((state) => state.advanceToNextStage)
   const stage = stageData.find((entry) => entry.id === snapshot.activeStageId) ?? fallbackStage
+
+  useEffect(() => {
+    if (!transition) {
+      return undefined
+    }
+
+    const timeout = window.setTimeout(() => {
+      advanceToNextStage()
+    }, TRANSITION_MS)
+
+    return () => window.clearTimeout(timeout)
+  }, [advanceToNextStage, transition])
 
   return (
     <div className="relative h-[560px] overflow-hidden rounded-[28px] border border-white/10 bg-[#0b1120] shadow-2xl shadow-black/30">
@@ -40,17 +56,21 @@ export function RaceScene({ vehicleStats }: RaceSceneProps) {
           setSnapshot={setSnapshot}
           finishRun={finishRun}
           failRun={failRun}
-          restartRun={() => startRun(stage.id)}
+          completeCurrentStage={completeCurrentStage}
+          restartRun={() => startRun(snapshot.routeStageIds[0] ?? stage.id)}
         />
       </Canvas>
-      {(snapshot.status === 'finished' || snapshot.status === 'failed') ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center p-5">
-          <div className="rounded-full border border-white/10 bg-black/60 px-5 py-3 text-sm text-white backdrop-blur">
-            {snapshot.status === 'finished'
-              ? 'Stage clear — jump to Results or press R to run it again.'
-              : 'Run failed — timer or condition hit zero. Press R to restart.'}
-          </div>
-        </div>
+      {transition ? (
+        <OverlayCard
+          title={`${transition.summary.stageName} clear`}
+          body={`Checkpoint chain banked. Transitioning to ${stageData.find((entry) => entry.id === transition.toStageId)?.name ?? 'the next stage'}...`}
+        />
+      ) : null}
+      {snapshot.status === 'finished' ? (
+        <OverlayCard title="Route complete" body="All planned stages cleared. Open Results or press R to rerun the route." />
+      ) : null}
+      {snapshot.status === 'failed' ? (
+        <OverlayCard title="Run failed" body="Timer, condition, or stage pressure broke the route. Press R to restart." />
       ) : null}
     </div>
   )
@@ -61,12 +81,13 @@ interface RuntimeProps {
   stage: StageDefinition
   vehicleStats: VehicleStats
   setSnapshot: (snapshot: RunSnapshot) => void
-  finishRun: (summary: RunSummary) => void
-  failRun: (summary: RunSummary) => void
+  finishRun: (reason: string) => void
+  failRun: (reason: string) => void
+  completeCurrentStage: () => StageTransitionPayload | null
   restartRun: () => void
 }
 
-function RaceRuntime({ snapshot, stage, vehicleStats, setSnapshot, finishRun, failRun, restartRun }: RuntimeProps) {
+function RaceRuntime({ snapshot, stage, vehicleStats, setSnapshot, finishRun, failRun, completeCurrentStage, restartRun }: RuntimeProps) {
   const snapshotRef = useRef(snapshot)
   const inputRef = useRef<DriverInput>({ throttle: 0, brake: 0, steer: 0, boost: false })
   const collisionsRef = useRef<Set<string>>(new Set())
@@ -103,7 +124,7 @@ function RaceRuntime({ snapshot, stage, vehicleStats, setSnapshot, finishRun, fa
         restartRun()
         return
       }
-      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", ' '].includes(event.key)) {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(event.key)) {
         event.preventDefault()
       }
       updateInput()
@@ -133,12 +154,31 @@ function RaceRuntime({ snapshot, stage, vehicleStats, setSnapshot, finishRun, fa
       return
     }
 
+    let nearbyPressure = 0
+    let weatherPenalty = 0
+
+    for (const encounter of encounters) {
+      const relativeDistance = encounter.distance - current.distance
+      const laneX = getLaneX(encounter.lane)
+      const lateralGap = Math.abs(current.lateralOffset - laneX)
+
+      if (encounter.kind === 'police' && relativeDistance > -8 && relativeDistance < 12 && lateralGap < 1.4) {
+        nearbyPressure = Math.max(nearbyPressure, encounter.pressure)
+      }
+
+      if (encounter.kind === 'storm' && relativeDistance > -4 && relativeDistance < 8 && lateralGap < 1.9) {
+        weatherPenalty = Math.max(weatherPenalty, encounter.pressure)
+      }
+    }
+
     const result = stepRunSnapshot({
       snapshot: current,
       input: inputRef.current,
       stage,
       stats: vehicleStats,
       delta: dt,
+      nearbyPressure,
+      weatherPenalty,
     })
 
     let nextSnapshot = result.snapshot
@@ -155,9 +195,10 @@ function RaceRuntime({ snapshot, stage, vehicleStats, setSnapshot, finishRun, fa
         nextSnapshot = {
           ...nextSnapshot,
           damage: clamp(nextSnapshot.damage - penalty, 0, 100),
-          heat: clamp(nextSnapshot.heat + penalty * 1.35, 0, 100),
-          speed: Math.max(0, nextSnapshot.speed * 0.58),
+          heat: clamp(nextSnapshot.heat + penalty * (encounter.kind === 'police' ? 1.7 : 1.35), 0, 100),
+          speed: Math.max(0, nextSnapshot.speed * (encounter.kind === 'barrier' ? 0.48 : 0.58)),
           collisions: nextSnapshot.collisions + 1,
+          policePressure: encounter.kind === 'police' ? 100 : nextSnapshot.policePressure,
         }
       }
 
@@ -174,7 +215,7 @@ function RaceRuntime({ snapshot, stage, vehicleStats, setSnapshot, finishRun, fa
           ...nextSnapshot,
           nearMisses: nextSnapshot.nearMisses + 1,
           cleanPasses: nextSnapshot.cleanPasses + 1,
-          boost: clamp(nextSnapshot.boost + 6, 0, 100),
+          boost: clamp(nextSnapshot.boost + (encounter.kind === 'police' ? 8 : 6), 0, vehicleStats.boostCapacity),
         }
       }
     }
@@ -182,16 +223,27 @@ function RaceRuntime({ snapshot, stage, vehicleStats, setSnapshot, finishRun, fa
     setSnapshot(nextSnapshot)
     snapshotRef.current = nextSnapshot
 
+    if (!completedRef.current && result.stageCompleted && !result.finished) {
+      completedRef.current = true
+      completeCurrentStage()
+      return
+    }
+
     if (!completedRef.current && result.finished) {
       completedRef.current = true
-      finishRun(createRunSummary(nextSnapshot, stage, `Finished ${stage.name} with ${nextSnapshot.nearMisses} near misses and ${Math.round(nextSnapshot.damage)}% condition left.`))
+      finishRun(`Route completed through ${createStageRecord(nextSnapshot, stage, true).stageName}. ${nextSnapshot.nearMisses} near misses banked and ${Math.round(nextSnapshot.damage)}% condition left.`)
       return
     }
 
     if (!completedRef.current && (result.failed || nextSnapshot.damage <= 0)) {
       completedRef.current = true
-      const failReason = nextSnapshot.damage <= 0 ? 'The car broke under pressure before the checkpoint clock could be recovered.' : 'The checkpoint timer expired before the next gate.'
-      failRun(createRunSummary({ ...nextSnapshot, status: 'failed' }, stage, failReason))
+      const failReason =
+        nextSnapshot.damage <= 0
+          ? 'The car broke under pressure before the route could be finished.'
+          : nextSnapshot.overallTimeRemaining <= 0
+            ? 'The overall checkpoint clock expired before the run reached the coast.'
+            : 'Stage pressure overwhelmed the run before the next gate.'
+      failRun(failReason)
     }
   })
 
@@ -316,21 +368,32 @@ function EncounterMeshes({ encounters, distance }: { encounters: ReturnType<type
         }
 
         return (
-          <group key={encounter.id} position={[getLaneX(encounter.lane), 0.32, z]}>
+          <group key={encounter.id} position={[getLaneX(encounter.lane), encounter.kind === 'storm' ? 0.25 : 0.32, z]}>
             <mesh castShadow>
-              <boxGeometry args={[encounter.width, encounter.kind === 'barrier' ? 0.48 : 0.42, encounter.length]} />
-              <meshStandardMaterial color={encounter.color} roughness={encounter.kind === 'barrier' ? 0.8 : 0.32} metalness={encounter.kind === 'barrier' ? 0.08 : 0.28} />
+              <boxGeometry args={[encounter.width, encounter.kind === 'storm' ? 0.18 : encounter.kind === 'barrier' ? 0.48 : 0.42, encounter.length]} />
+              <meshStandardMaterial color={encounter.color} roughness={encounter.kind === 'barrier' ? 0.8 : 0.32} metalness={encounter.kind === 'barrier' ? 0.08 : 0.28} transparent={encounter.kind === 'storm'} opacity={encounter.kind === 'storm' ? 0.45 : 1} />
             </mesh>
-            {encounter.kind === 'traffic' ? (
+            {encounter.kind === 'traffic' || encounter.kind === 'police' ? (
               <mesh position={[0, 0.2, -0.15]}>
                 <boxGeometry args={[encounter.width * 0.74, 0.14, encounter.length * 0.44]} />
-                <meshStandardMaterial color="#dbeafe" emissive="#38bdf8" emissiveIntensity={0.32} />
+                <meshStandardMaterial color="#dbeafe" emissive={encounter.kind === 'police' ? '#22d3ee' : '#38bdf8'} emissiveIntensity={encounter.kind === 'police' ? 0.65 : 0.32} />
               </mesh>
             ) : null}
           </group>
         )
       })}
     </group>
+  )
+}
+
+function OverlayCard({ title, body }: { title: string; body: string }) {
+  return (
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center p-5">
+      <div className="max-w-xl rounded-3xl border border-white/10 bg-black/60 px-5 py-4 text-center text-white backdrop-blur">
+        <div className="text-sm font-semibold uppercase tracking-[0.24em] text-orange-200">{title}</div>
+        <div className="mt-2 text-sm text-zinc-200">{body}</div>
+      </div>
+    </div>
   )
 }
 

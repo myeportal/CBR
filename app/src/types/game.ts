@@ -40,11 +40,26 @@ export interface StageDefinition {
   color: string
 }
 
+export interface StageRunRecord {
+  stageId: string
+  stageName: string
+  completed: boolean
+  timeMs: number
+  cleanPasses: number
+  nearMisses: number
+  collisions: number
+}
+
 export interface RunSnapshot {
   activeStageId: string
+  routeStageIds: string[]
+  stageIndex: number
   overallTimeRemaining: number
   stageTimeRemaining: number
   totalDistanceTarget: number
+  stageDistanceTarget: number
+  totalRunDistanceTarget: number
+  totalDistanceCovered: number
   heat: number
   damage: number
   boost: number
@@ -57,18 +72,41 @@ export interface RunSnapshot {
   cleanPasses: number
   nearMisses: number
   collisions: number
-  status: 'idle' | 'ready' | 'racing' | 'paused' | 'finished' | 'failed'
+  policePressure: number
+  status: 'idle' | 'ready' | 'racing' | 'paused' | 'stage-transition' | 'finished' | 'failed'
 }
 
 export interface RunSummary {
   totalTimeMs: number
   stagesCleared: number
+  totalStages: number
   cleanPasses: number
   nearMisses: number
+  collisions: number
   conditionRemaining: number
   creditsEarned: number
   grade: 'S' | 'A' | 'B' | 'C' | 'D'
   reason: string
+  didWin: boolean
+  startStageId: string
+  lastStageReachedId: string
+  lastStageName: string
+  stageRecords: StageRunRecord[]
+}
+
+export interface StageTransitionPayload {
+  fromStageId: string
+  toStageId: string
+  summary: StageRunRecord
+}
+
+export interface ProfileState {
+  unlockedStageIds: string[]
+  bestStageTimes: Record<string, number>
+  bestRouteTimeMs: number | null
+  totalRuns: number
+  totalWins: number
+  recentSummaries: RunSummary[]
 }
 
 export interface SettingsState {

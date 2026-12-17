@@ -18,11 +18,11 @@ export function AppShell({ children }: PropsWithChildren) {
           <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.35em] text-orange-300">Cannon Ball Run</p>
-              <h1 className="text-3xl font-semibold text-white">Browser Prototype Scaffold</h1>
+              <h1 className="text-3xl font-semibold text-white">Structured Browser MVP</h1>
             </div>
             <p className="max-w-2xl text-sm text-zinc-300">
-              Milestone 1 shell for the arcade coast-to-coast racer: menus, garage, race scene,
-              results, and settings wired into a single routed app.
+              Milestone 3 vertical slice for the arcade coast-to-coast racer: multi-stage route flow,
+              persistent garage progression, live race HUD, results, and settings.
             </p>
           </div>
           <nav className="flex flex-wrap gap-2">
