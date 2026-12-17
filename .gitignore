@@ -2,3 +2,7 @@
 Thumbs.db
 *.swp
 *.swo
+app/node_modules/
+app/dist/
+app/.vite/
+app/node_modules/.tmp/

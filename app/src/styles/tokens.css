@@ -1,0 +1,9 @@
+@theme {
+  --font-display: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --color-night-950: #030712;
+  --color-night-900: #0f172a;
+  --color-night-800: #172033;
+  --color-road-glow: #f97316;
+  --color-road-glow-soft: rgba(249, 115, 22, 0.18);
+  --shadow-panel: 0 30px 80px rgba(0, 0, 0, 0.35);
+}

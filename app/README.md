@@ -1,20 +1,27 @@
-# App Scaffold Placeholder
+# Cannon Ball Run App
 
-This directory is intentionally created as the agreed MVP implementation root for Cannon Ball Run.
+Milestone 1 scaffold for the Cannon Ball Run browser prototype.
 
-No large implementation has started yet.
-
-## Intended stack
+## Stack
 - Vite
-- React
-- TypeScript
-- React Three Fiber / Three.js
-- Zustand
+- React 19 + TypeScript
 - React Router
-- Tailwind CSS
+- Zustand
+- React Three Fiber / Three.js
+- Tailwind CSS v4
+- Vitest + ESLint
 
-## Intended next action
-Initialize the actual app in this folder and map its first implementation pass to:
-- `docs/MVP_FINAL_SPEC.md`
-- `docs/PROTOTYPE_SCAFFOLD_PLAN.md`
-- `docs/MILESTONE_TASK_BREAKDOWN.md`
+## Scripts
+- `npm install`
+- `npm run dev`
+- `npm run build`
+- `npm run lint`
+- `npm run test`
+
+## Routes
+- `/` title screen
+- `/run-setup` route overview and launch flow
+- `/garage` upgrades placeholder
+- `/race` R3F race scene shell + HUD
+- `/results` run recap placeholder
+- `/settings` controls and preferences
