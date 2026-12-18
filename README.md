@@ -1,6 +1,6 @@
-# Cannon Ball Run
+# Ted's Great American Adventure
 
-Idea2Creation project workspace for a Cannon Ball Run-inspired game concept.
+Idea2Creation project workspace for a Ted's Great American Adventure game.
 
 ## Status
 - Created: 2026-12-17
@@ -9,7 +9,7 @@ Idea2Creation project workspace for a Cannon Ball Run-inspired game concept.
 - Source input: Telegram request + external shared chat link
 
 ## Current intent
-Create a browser-first vertical slice for a `Cannon Ball Run` game with a six-stage structured run, garage upgrades, and persistent progression.
+Create a browser-first vertical slice for a `TGAA` game with a adventure style race where you visit attractions to win rewards, nfts' and other awards in a multiplayer blockchain experience, six-stage structured run, garage upgrades, and persistent progression.
 
 ## Current implementation
 The `app/` prototype now includes:
